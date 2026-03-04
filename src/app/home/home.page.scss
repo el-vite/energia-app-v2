@@ -1,14 +1,31 @@
+ion-split-pane {
+  --border: 0;
+}
+
+.ion-page {
+  width: 100%;
+  background: transparent; /* Importante para que se vea tu fondo */
+}
+
 ion-content {
   --background: transparent;
+  /* NO poner position: relative aquí directamente, puede romper el scroll de Ionic */
+}
+
+/* Contenedor interno que ocupa todo el espacio */
+.main-wrapper {
   position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden; /* Evita scroll innecesario si algo se sale */
 }
 
 /* ================= BACKGROUND ================= */
 .background {
-  position: absolute;
+  position: fixed;   /* CLAVE */
   inset: 0;
-  background: url('/assets/background.jpeg') center / cover no-repeat;
   z-index: -1;
+  background: url('/assets/background.jpeg') center / cover no-repeat;
   transform: rotate(180deg);
 }
 
@@ -35,40 +52,31 @@ ion-item {
 /* ================= LOGO ================= */
 .logo {
   position: absolute;
-  top: calc(env(safe-area-inset-top) + 60px);
+  /* Usamos % en lugar de px fijos para adaptarse a pantallas largas/cortas */
+  top: 7.5%; 
   width: 100%;
   text-align: center;
+  z-index: 10;
 
   img {
     width: 200px;
+    max-width: 50%; /* Evita que sea gigante en tablets */
     transition: transform 0.4s ease, filter 0.4s ease;
   }
 }
 
 .logo.playing img {
-  animation: logoPulse 2.2s ease-in-out infinite;
   filter: drop-shadow(0 0 18px rgba(0, 151, 178, 0.75));
 }
 
-@keyframes logoPulse {
-  0% {
-    transform: scale(1);
-    filter: drop-shadow(0 0 10px rgba(0, 151, 178, 0.4));
-  }
-  50% {
-    transform: scale(1.08);
-    filter: drop-shadow(0 0 28px rgba(0, 151, 178, 0.9));
-  }
-  100% {
-    transform: scale(1);
-    filter: drop-shadow(0 0 10px rgba(0, 151, 178, 0.4));
-  }
-}
 
 /* ================= PLAY ================= */
 .center-controls {
-  position: absolute;
-  top: 43vh;
+position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%); /* Centrado perfecto matemático */
+  z-index: 20;
   width: 100%;
   text-align: center;
 }
@@ -166,14 +174,17 @@ ion-item {
 
 /* ================= VOLUME ================= */
 .volume-container {
-  position: absolute;
-  bottom: calc(env(safe-area-inset-bottom) + 300px);
+position: absolute;
+  /* Posicionamos relativo al botón de play o desde abajo */
+  bottom: 35%; 
   left: 50%;
   transform: translateX(-50%);
-  width: 260px;
+  width: 80%; /* Más flexible que 260px fijo */
+  max-width: 300px;
   display: flex;
   align-items: center;
   gap: 15px;
+  z-index: 20;
 }
 
 .volume-icon {
@@ -219,26 +230,24 @@ ion-item {
 
 /* ================= MENU ================= */
 .menu-toolbar {
-  --background:  #ffffff;
-  --color: white;
-  min-height: 160px;
+  --min-height: 160px;
+  --background: #ffffff;
 }
 
 
+.menu-logo {
+  width: 150px;
+
+}
 
 .menu-header {
   height: 160px;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 10px;
 }
 
-.menu-header img {
-  width: 150px;
-  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.25));
-}
+
 
 .menu-label{
 
@@ -246,11 +255,8 @@ color: #333
 
 }
 
-
-.menu-header span {
-  font-size: 14px;
-  letter-spacing: 2px;
-  font-weight: 600;
+.now-playing {
+  bottom: calc(90px + var(--ion-safe-area-bottom, 0px));
 }
 
 ion-menu ion-content {

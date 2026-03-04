@@ -1,123 +1,81 @@
-<ion-menu side="start" contentId="main-content" >
+<ion-menu
+  #menu
+  menuId="radioMenu"
+  contentId="main-content"
+  type="overlay"
+>
   <ion-header>
 <ion-toolbar class="menu-toolbar">
   <div class="menu-header">
-    <img src="assets/logo2.png" alt="Energia Radio" />
+    <img src="assets/logo2.png" class="menu-logo" />
   </div>
 </ion-toolbar>
-
-
   </ion-header>
 
   <ion-content class="menu-content">
+    <ion-list lines="none">
+      <ion-item button href="https://instagram.com/energiafmec" target="_blank">
+        <ion-icon name="logo-instagram" slot="start"></ion-icon>
+        <ion-label>Instagram</ion-label>
+      </ion-item>
 
-  <!-- Imagen debajo del logo -->
+      <ion-item button href="https://facebook.com/energiafmec" target="_blank">
+        <ion-icon name="logo-facebook" slot="start"></ion-icon>
+        <ion-label>Facebook</ion-label>
+      </ion-item>
 
-  <ion-list lines="none">
-    <ion-item button href="https://instagram.com/energiafmec" target="_blank">
-      <ion-icon name="logo-instagram" slot="start"></ion-icon>
-      <ion-label class="menu-label">Instagram</ion-label>
-    </ion-item>
+      <ion-item button href="https://energiafm.net" target="_blank">
+        <ion-icon name="globe-outline" slot="start"></ion-icon>
+        <ion-label>Sitio Web</ion-label>
+      </ion-item>
+    </ion-list>
 
-    <ion-item button href="https://facebook.com/energiafmec" target="_blank">
-      <ion-icon name="logo-facebook" slot="start"></ion-icon>
-      <ion-label class="menu-label">Facebook</ion-label>
-    </ion-item>
-
-    <ion-item button href="https://energiafm.net" target="_blank">
-      <ion-icon name="globe-outline" slot="start"></ion-icon>
-      <ion-label class="menu-label">Sitio Web</ion-label>
-    </ion-item>
-  </ion-list>
-
-  <div class="menu-image"></div>
-
-
-</ion-content>
-
+    <div class="menu-image"></div>
+  </ion-content>
 </ion-menu>
 
-<ion-content fullscreen id="main-content">
+<div id="main-content">
 
- <ion-header>
+  <ion-header class="ion-no-border">
     <ion-toolbar class="main-toolbar">
       <ion-buttons slot="start">
-        <ion-menu-button class="main-menu"></ion-menu-button>
+        <ion-button (click)="openMenu()">
+          <ion-icon slot="icon-only" name="menu"></ion-icon>
+        </ion-button>
       </ion-buttons>
       <ion-title>Radio Online</ion-title>
     </ion-toolbar>
   </ion-header>
+    <ion-content fullscreen>
+      <div class="background"></div>
 
+      <div class="logo" [class.playing]="radio.isPlaying">
+        <img src="assets/logo.png" />
+      </div>
 
-  <!-- Background -->
-  <div class="background"></div>
+      <div class="center-controls">
+        <div *ngIf="radio.isLoading" class="loader"></div>
+        <ion-icon
+          *ngIf="!radio.isLoading"
+          [name]="radio.isPlaying ? 'pause' : 'play'"
+          class="play-btn"
+          (click)="toggle()">
+        </ion-icon>
+      </div>
 
-  <!-- Logo -->
-<div class="logo" [class.playing]="radio.isPlaying">
-  <img src="assets/logo.png" />
+      <div class="volume-container">
+         <ion-icon [name]="volume === 0 ? 'volume-mute' : 'volume-low'" class="volume-icon" (click)="setVolume(0)"></ion-icon>
+         <ion-range min="0" max="1" step="0.01" [value]="volume" (ionChange)="onVolumeChange($event)" class="volume-range"></ion-range>
+         <ion-icon name="volume-high" class="volume-icon" (click)="setVolume(1)"></ion-icon>
+      </div>
+
+      <div class="now-playing" *ngIf="currentSong">
+        <img class="album" [src]="currentCover || 'assets/default-album.jpg'" (error)="onImageError($event)"/>
+        <div class="info">
+          <span class="on-air">ON AIR</span>
+          <div class="song-title">{{ currentSong }}</div>
+        </div>
+      </div>
+
+    </ion-content>
 </div>
-
-
-  <!-- Play / Pause -->
-  <div class="center-controls">
-
-    <div *ngIf="radio.isLoading" class="loader"></div>
-
-    <ion-icon
-      *ngIf="!radio.isLoading"
-      [name]="radio.isPlaying ? 'pause' : 'play'"
-      class="play-btn"
-      (click)="toggle()">
-    </ion-icon>
-
-  </div>
-
-<!-- Volume Control -->
-<div class="volume-container">
-  <ion-icon
-    [name]="volume === 0 ? 'volume-mute' : 'volume-low'"
-    class="volume-icon"
-    (click)="setVolume(0)">
-  </ion-icon>
-
-  <ion-range
-    min="0"
-    max="1"
-    step="0.01"
-    [value]="volume"
-    (ionChange)="onVolumeChange($event)"
-    class="volume-range">
-  </ion-range>
-
-  <ion-icon
-    name="volume-high"
-    class="volume-icon"
-    (click)="setVolume(1)">
-  </ion-icon>
-</div>
-
-
-
-  <!-- Now Playing -->
-  <div class="now-playing" *ngIf="currentSong">
-
-    <img
-      class="album"
-      [src]="currentCover || 'assets/default-album.jpg'" 
-      (error)="onImageError($event)"/>
-
-    <div class="info">
-      <span class="on-air">ON AIR</span>
-      <div class="song-title">{{ currentSong }}</div>
-    </div>
-
-  </div>
-
-  <!-- Social -->
-  <!-- <div class="social">
-    <img src="assets/ig.png">
-    <img src="assets/www.png">
-    <img src="assets/fb.png">
-  </div> -->
-
-</ion-content>

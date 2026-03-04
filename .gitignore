@@ -23,6 +23,7 @@ log.txt
 /www
 /platforms
 /plugins
+/Recursos
 
 # Compiled output
 /dist

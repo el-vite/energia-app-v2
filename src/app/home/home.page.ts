@@ -1,8 +1,34 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { IonicModule } from '@ionic/angular';
+import { 
+  IonicModule, 
+  IonMenu, 
+  IonRange, 
+  IonIcon, 
+  IonContent, 
+  IonHeader, 
+  IonToolbar, 
+  IonButtons, 
+  IonButton, 
+  IonTitle,
+  IonList,
+  IonItem,
+  IonLabel 
+} from '@ionic/angular';
 import { RadioService } from '../services/radio';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
+import { 
+  menu, 
+  logoInstagram, 
+  logoFacebook, 
+  globeOutline, 
+  play, 
+  pause, 
+  volumeMute, 
+  volumeLow, 
+  volumeHigh 
+} from 'ionicons/icons';
+import { addIcons } from 'ionicons';
 
 @Component({
   selector: 'app-home',
@@ -17,6 +43,10 @@ import { HttpClient, HttpClientModule } from '@angular/common/http';
 })
 export class HomePage implements OnInit, OnDestroy {
 
+@ViewChild('menu', { static: true }) menu!: IonMenu;
+
+
+  
   currentSong = '';
   currentCover = '';
   private intervalId: any;
@@ -25,8 +55,21 @@ export class HomePage implements OnInit, OnDestroy {
 
   constructor(
     public radio: RadioService,
-    private http: HttpClient
-  ) {}
+    private http: HttpClient,
+  ) {
+    addIcons({ 
+      menu, 
+      'logo-instagram': logoInstagram, 
+      'logo-facebook': logoFacebook, 
+      'globe-outline': globeOutline, 
+      play, 
+      pause, 
+      'volume-mute': volumeMute, 
+      'volume-low': volumeLow, 
+      'volume-high': volumeHigh 
+    });
+  
+  }
  
 
   ngOnInit() {
@@ -39,6 +82,13 @@ export class HomePage implements OnInit, OnDestroy {
   ngOnDestroy() {
     clearInterval(this.intervalId);
   }
+
+  openMenu() {
+  this.menu.open();
+}
+
+
+
 
 onVolumeChange(event: any) {
   this.volume = event.detail.value;
@@ -74,4 +124,8 @@ setVolume(value: number) {
   img.src = 'assets/default-album.jpg';
 }
 
+
+
 }
+
+
